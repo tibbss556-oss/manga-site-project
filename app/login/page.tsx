@@ -46,7 +46,7 @@ export default function LoginPage() {
       <div className="w-full lg:w-[440px] shrink-0 flex flex-col justify-center px-8 py-12 border-r border-zinc-900">
         <div className="flex flex-col items-center mb-8">
           <span className="text-4xl mb-2">🐉</span>
-          <span className="text-xl font-bold tracking-widest">MANGA.MN</span>
+          <span className="text-xl font-bold tracking-widest">SMERGEN.COM</span>
         </div>
 
         <div className="bg-zinc-900/60 rounded-xl p-6">
@@ -116,7 +116,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <p className="text-center text-xs text-zinc-600 mt-8">© 2026 Manga.mn</p>
+        <p className="text-center text-xs text-zinc-600 mt-8">© 2026 smergen.com</p>
       </div>
 
       <div className="hidden lg:grid flex-1 grid-cols-3 gap-1 p-1 overflow-hidden">

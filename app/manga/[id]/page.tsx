@@ -3,7 +3,9 @@ import Navbar from "@/components/Navbar";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-
+import BookmarkButton from "@/components/BookmarkButton";
+import { auth } from "@/auth";
+import { getBookmarkStatus } from "./bookmark-actions";
 export default async function MangaDetail({
   params,
 }: {
@@ -17,6 +19,8 @@ export default async function MangaDetail({
   });
 
   if (!manga) return notFound();
+  const session = await auth();
+const bookmarkStatus = session?.user ? await getBookmarkStatus(manga.id) : null;
 
   return (
     <main className="min-h-screen bg-black text-white">
@@ -55,14 +59,19 @@ export default async function MangaDetail({
             </div>
             <p className="text-zinc-400 leading-relaxed">{manga.description}</p>
 
-            {manga.chapters.length > 0 && (
-              <Link
-                href={`/manga/${manga.id}/chapter/${manga.chapters[manga.chapters.length - 1].id}`}
-                className="inline-block mt-6 bg-orange-600 hover:bg-orange-700 px-6 py-2.5 rounded-full font-medium"
-              >
-                1-р бүлгээс унших
-              </Link>
-            )}
+            <div className="flex items-center gap-3 mt-6">
+  {manga.chapters.length > 0 && (
+    <Link
+      href={`/manga/${manga.id}/chapter/${manga.chapters[manga.chapters.length - 1].id}`}
+      className="inline-block bg-orange-600 hover:bg-orange-700 px-6 py-2.5 rounded-full font-medium"
+    >
+      1-р бvлгээс унших
+    </Link>
+  )}
+  {session?.user && (
+    <BookmarkButton mangaId={manga.id} initialStatus={bookmarkStatus} />
+  )}
+</div>
           </div>
         </div>
 

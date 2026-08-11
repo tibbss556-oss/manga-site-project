@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { SessionProvider } from "next-auth/react";
 import "./globals.css";
-
+import Footer from "@/components/Footer";
 export const metadata: Metadata = {
-  title: "Манга сайт",
+  title: "Smergen.com",
   description: "Манга орчуулгын сайт",
 };
 
@@ -15,8 +15,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="bg-black text-white antialiased">
-        <SessionProvider>{children}</SessionProvider>
-      </body>
+  <SessionProvider>
+    <div className="flex flex-col min-h-screen">
+      <div className="flex-1">{children}</div>
+      <Footer />
+    </div>
+  </SessionProvider>
+</body>
     </html>
   );
 }

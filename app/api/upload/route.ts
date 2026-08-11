@@ -1,14 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
+import { v2 as cloudinary } from "cloudinary";
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
 export async function POST(req: NextRequest) {
   const formData = await req.formData();
   const file = formData.get("file") as File | null;
-  const folder = (formData.get("folder") as string) || "covers"; // "covers" эсвэл "pages"
+  const folder = (formData.get("folder") as string) || "covers";
 
   if (!file) {
-    return NextResponse.json({ error: "Файл олдсонгүй" }, { status: 400 });
+    return NextResponse.json({ error: "Файл олдсонгvй" }, { status: 400 });
   }
 
   const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
@@ -22,15 +27,17 @@ export async function POST(req: NextRequest) {
   const bytes = await file.arrayBuffer();
   const buffer = Buffer.from(bytes);
 
-  const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
-  await mkdir(uploadDir, { recursive: true });
+  const uploadResult = await new Promise<{ secure_url: string }>((resolve, reject) => {
+    cloudinary.uploader
+      .upload_stream(
+        { folder: `smergen/${folder}` },
+        (error, result) => {
+          if (error || !result) reject(error);
+          else resolve(result as { secure_url: string });
+        }
+      )
+      .end(buffer);
+  });
 
-  const ext = file.name.split(".").pop();
-  const fileName = `${Date.now()}-${Math.round(Math.random() * 1e9)}.${ext}`;
-  const filePath = path.join(uploadDir, fileName);
-
-  await writeFile(filePath, buffer);
-
-  const publicUrl = `/uploads/${folder}/${fileName}`;
-  return NextResponse.json({ url: publicUrl });
+  return NextResponse.json({ url: uploadResult.secure_url });
 }

@@ -21,12 +21,14 @@ function handleSearch(e: React.FormEvent) {
       <div className="flex items-center gap-2">
         <Image src="/logo.png" alt="Manga.mn лого" width={32} height={32} className="rounded-full" />
         <Link href="/" className="text-xl font-bold tracking-wide">
-          MANGA.MN
+          SMERGEN
         </Link>
       </div>
       <div className="hidden md:flex gap-6 text-zinc-300 text-sm">
-        <Link href="/" className="hover:text-white">Жагсаалт</Link>
-<Link href="/pricing" className="hover:text-white">Багц авах</Link>      </div>
+  <Link href="/search" className="hover:text-white">Жагсаалт</Link>
+  <Link href="/pricing" className="hover:text-white">Багц авах</Link>
+  <Link href="/terms" className="hover:text-white">Үйлчилгээний Нөхцөл</Link>
+</div>
       <div className="flex items-center gap-3">
         <form onSubmit={handleSearch}>
   <input
